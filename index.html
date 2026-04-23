@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Coding 使用经验分享</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="presentation" id="presentation">
+
+    <!-- 封面 -->
+    <section class="slide slide-cover">
+      <div class="slide-content no-bg">
+        <div class="hero-badge">内部技术分享</div>
+        <h1>AI Coding 使用经验分享</h1>
+        <div
+          style="margin: 2rem auto 0; min-width: 480px; font-size: 1.1rem; color: #4A4A4A; display: inline-block; text-align: left; background: rgba(255,255,255,0.6); padding: 1.5rem 3.5rem; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 8px 24px rgba(0,0,0,0.04);">
+          <div style="display: grid; grid-template-columns: auto 1fr; gap: 0.8rem 0.5rem; align-items: start;">
+            <strong style="color: #2F3130;">生成工具：</strong>
+            <div>Antigravity</div>
+
+            <strong style="color: #2F3130;">驱动模型：</strong>
+            <div>Gemini 3.1 Pro</div>
+
+            <strong style="color: #2F3130;">装载 Skills：</strong>
+            <ul
+              style="list-style: none; padding: 0; margin: 0; font-size: 0.95rem; color: #7f8c8d; font-family: monospace; padding-top: 0.15rem;">
+              <li style="margin-bottom: 0.3rem;">▹ ui-ux-pro-max</li>
+              <li style="margin-bottom: 0.3rem;">▹ web-design-guidelines</li>
+              <li>▹ web-artifacts-builder</li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          style="position: absolute; right: 5rem; bottom: 3rem; text-align: right; font-size: 1.05rem; color: #555; letter-spacing: 2px;">
+          <span style="color: #888; margin-right: 0.2rem; font-size: 0.9rem;">分享人 /</span> 秦波
+        </div>
+
+        <div class="hero-footer">按 <code>→</code> 或 <code>空格键</code> 开始翻页</div>
+      </div>
+    </section>
+
+    <!-- 概述 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">一、概述</h2>
+        <div class="grid-2">
+          <div class="card bg-light">
+            <h3>现在的痛点</h3>
+            <ul class="custom-list">
+              <li>AI 编程工具太多，<strong>选择困难</strong></li>
+              <li>大部分人要么没用起来，要么<strong>花了冤枉钱</strong></li>
+              <li>思维和姿势可能还停留在三四年前的“聊天机器人”阶段</li>
+            </ul>
+          </div>
+          <div class="card focus">
+            <h3>四个方面</h3>
+            <ol class="step-list">
+              <li><strong>怎么省钱</strong>：低成本玩转 AI</li>
+              <li><strong>用什么工具</strong>：主流开发工具横评</li>
+              <li><strong>去哪看信息</strong>：优质信息来源推荐</li>
+              <li><strong>我是怎么用的</strong>：个人实战经验与避坑</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1 封面 -->
+    <section class="slide slide-cover section-divider">
+      <div class="slide-content no-bg">
+        <h2 class="chapter-num">01</h2>
+        <h1 class="chapter-title">低成本玩转 AI</h1>
+      </div>
+    </section>
+
+    <!-- 基础设施 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">2.1 ~ 2.3 基础设施与账号资源</h2>
+        <div class="grid-3 align-stretch">
+          <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>2.1 魔法（VPN）</h3>
+            <ul class="dense">
+              <li><strong>技术选型</strong>：<a href="https://github.com/cmliu/edgetunnel" target="_blank">edgetunnel</a> (依托
+                CF Workers) </li>
+              <li><strong>备用兜底</strong>：月付防跑路机场，防突发失联状况。</li>
+            </ul>
+            <div class="info-box mini" style="margin-top:1rem; padding:0.8rem;">
+              <strong>自建基建实证：</strong><br><a href="https://jokerss.w21.site/admin" target="_blank">我的专属节点监控与分发控制台</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">✉️</div>
+            <h3>2.2 邮箱（弹药库）</h3>
+            <ul class="dense">
+              <li><strong>技术选型</strong>：<a href="https://github.com/dreamhunter2333/cloudflare_temp_email"
+                  target="_blank">cloudflare_temp_email</a></li>
+              <li>借助 CF 免费用量与轻量域名，绕过一切实名机制。</li>
+            </ul>
+            <div class="info-box mini" style="margin-top:1rem; padding:0.8rem;">
+              <strong>自建基建实证：</strong><br><a href="https://btc.txn.email/admin" target="_blank">我的轻量级域名邮件接发网关</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>2.3 短信 / 接码</h3>
+            <ul class="dense">
+              <li><strong>免费方案</strong>：Google Voice、Talktone（白嫖美国号）</li>
+              <li><strong>接码平台</strong>：51sim 等（一次性号码几毛钱，批量注册必备）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 白嫖方案大赏 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">2.4 可以白嫖的方案</h2>
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>方案</th>
+              <th>具体操作</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>学生/教师计划</strong></td>
+              <td>Cursor 学生认证、GPT Teacher 计划、美国大兵认证</td>
+              <td>脚本可以实现身份验证，把你变成美国大兵或教授</td>
+            </tr>
+            <tr>
+              <td><strong>注册试用</strong></td>
+              <td>Kiro、Windsurf 等新工具注册送额度</td>
+              <td>新工具上线初期额度最大方，邮箱管够就行</td>
+            </tr>
+            <tr>
+              <td><strong>虚拟 0 元卡</strong></td>
+              <td>用虚拟卡开通试用，0 扣款验证</td>
+              <td>过了试用期记得取消，防扣费</td>
+            </tr>
+            <tr>
+              <td><strong>卡 bug</strong></td>
+              <td>Cursor 无限试用、各种漏洞利用</td>
+              <td>时效性强，需要常刷论坛获取最新信息</td>
+            </tr>
+            <tr>
+              <td><strong>拼车/家庭组</strong></td>
+              <td>Codex Team 拼车、Antigravity Ultra 拼车和家庭组</td>
+              <td>成本轻松摊薄到几块/月</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- API 反代与支付 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">2.5 ~ 2.7 进阶玩法与省钱原则</h2>
+        <div class="grid-3 align-stretch">
+          <div class="card code-style-card">
+            <h3>🛠 2.5 API 反代/中转</h3>
+            <ul class="dense">
+              <li><strong>自建反代</strong>：<a href="https://github.com/router-for-me/CLIProxyAPI"
+                  target="_blank">CLIProxyAPI</a>，将各平台模型封装为 OpenAI 兼容 API。</li>
+              <li>配合多账号轮询 = 用不完的模型。</li>
+              <li><strong>白嫖源</strong>：iFlow、阿里通义、英伟达、<a href="https://openrouter.ai/" target="_blank">OpenRouter</a>。
+              </li>
+              <li class="highlight">核⼼机制：反代 + 多号 = 无限量调用</li>
+            </ul>
+            <div class="info-box mini"
+              style="margin-top:1rem; padding:0.8rem; background:#1C1D1E; border:1px solid #373A3C; color:#E2E4E1;">
+              <strong>自建基建实证：</strong><br><a href="https://mhyai.w21.site/management.htm" target="_blank"
+                style="color:#F0D9BC; border-bottom:1px solid rgba(240,217,188,0.5);">我的大模型 API 聚合调度网关</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>💳 2.6 信用卡/支付</h3>
+            <ul class="dense">
+              <li><strong>万能闲鱼</strong>：代开通、代充值，花钱省事</li>
+              <li><strong>自己办卡</strong>：注册万事达/Visa实体卡，或开通虚拟卡（WildCard / Nobepay 等）</li>
+              <li><em>核心：一张能过 Stripe 验证的卡即可</em></li>
+            </ul>
+          </div>
+          <div class="card guide-card">
+            <h3>💡 2.7 省钱原则</h3>
+            <ol class="dense">
+              <li>主力工具花钱买稳定，边角料靠白嫖</li>
+              <li>别在免费方案上耗太多<strong>时间也是成本</strong></li>
+              <li>做好多号管理与定期轮换</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2 封面 -->
+    <section class="slide slide-cover section-divider">
+      <div class="slide-content no-bg">
+        <h2 class="chapter-num">02</h2>
+        <h1 class="chapter-title">AI 编程工具横评</h1>
+      </div>
+    </section>
+
+    <!-- 工具横评 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">3.1 工具一览</h2>
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>工具</th>
+              <th>支持模型</th>
+              <th>价格</th>
+              <th>我的评价</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cursor</strong></td>
+              <td>Claude / GPT 等</td>
+              <td>$20/月(Pro)</td>
+              <td>改代码最顺手，但贵，auto 模式一般</td>
+            </tr>
+            <tr>
+              <td><strong>Codex (OpenAI)</strong></td>
+              <td>GPT 5.4</td>
+              <td>按 token</td>
+              <td>能力不错，天然自带 Code Review，但不够发散喜欢兜底</td>
+            </tr>
+            <tr>
+              <td><strong>Antigravity</strong></td>
+              <td>Gemini + Claude最新</td>
+              <td>免费/低价</td>
+              <td>花钱的话是最好选择，但谷歌被薅秃，额度砍了规则多变</td>
+            </tr>
+            <tr>
+              <td><strong>Kiro (AWS)</strong></td>
+              <td>Claude 4.5</td>
+              <td>预览阶段免费</td>
+              <td>亚马逊旗下，注册白嫖 Claude 4.5</td>
+            </tr>
+            <tr>
+              <td><strong>Windsurf</strong></td>
+              <td>Opus 4 / SWE 等</td>
+              <td>注册送额度</td>
+              <td>Opus 4可用，其它模型较拉胯，高级模型需付费</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 怎么选 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">3.2 怎么选，如何看待白嫖</h2>
+        <div class="card">
+          <ul class="large-list">
+            <li><strong>白嫖首选 Codex</strong>：个人免费注册，量大管饱，能用 GPT 5.4 / 5.3-codex。号称永久免费。</li>
+            <li><strong>公司报销选 Cursor</strong>：有报销必选，但注意超额只能 auto 模式且模型不固定，体验打折。</li>
+            <li><strong>其他白嫖补充</strong>：Antigravity、Kiro、Windsurf 等新工具注册送额度，轮着薅。</li>
+          </ul>
+          <div class="info-box mt-2">
+            <strong>⚠️ 关于白嫖的真相：</strong> 从 Cursor → Antigravity → Codex，没有企业能让你一直白嫖。ChatGPT
+            融资烧钱拉新，过期不候。但不用焦虑，<strong>旧方案关门总会有新方案，关键是学会信息获取渠道</strong>。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skill 和 MCP -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">3.3 让 AI 真正进入工作流：Skill 与 MCP</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="badge">🧠 Skill：预定义方法论</h3>
+            <p>告诉 AI "这类任务应该怎么做"，相当于给 AI 一套固定的流程模板和 SOP。</p>
+            <h4>适用场景</h4>
+            <ul class="dense">
+              <li>有固定流程、可复用的任务（如逆向分析、代码审计）</li>
+              <li>需要 AI 按确定的步骤推进，不要自主发散乱跳</li>
+              <li>同类任务反复做，想把方法沉淀为组织经验</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="badge">🔌 MCP：连接外部工具</h3>
+            <p>让 AI 拿到真实的上下文和状态，跳出终端隔离，不再靠猜。</p>
+            <h4>适用场景</h4>
+            <ul class="dense">
+              <li>需要真实运行时数据（如浏览器网络面板、完整 DOM树）</li>
+              <li>AI 必须"看到动态结果"才能进行的分析（视觉调试）</li>
+              <li>需要与外部真实的关联系统产生交互（如操作数据库）</li>
+            </ul>
+          </div>
+        </div>
+
+        <p style="text-align: center; margin-top: 2rem; color: #6B6D68; font-size: 0.95rem;">
+          <span
+            style="display:inline-block; border-radius:4px; padding:0.2rem 0.6rem; background:#EADDCD; color:#7D5C35; font-weight:bold; margin-right:0.5rem; font-size:0.85rem;">沿革路线</span>
+          2023 推出 <strong>Function Calling</strong> ➔ 2024年底 Anthropic 开源 <strong>MCP</strong> 统一接口标准 ➔ 2025年因全量挂载的
+          Token 痛点，演化出动态按需加载的 <strong>Skill</strong> 架构。
+        </p>
+      </div>
+    </section>
+
+    <!-- MCP 与 Skill 耗量揭秘 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">3.4 避坑陷阱：发句"Hi"怎么也会烧 Token？</h2>
+        <div class="grid-2 align-stretch">
+          <div class="card danger-card">
+            <h3 class="badge" style="background:#8C3939; color:white;">为何不要全局全开 MCP？</h3>
+            <p>MCP 的真身是<strong>大模型函数调用 (Function Calling)</strong>。若盲目挂载一组 MCP，哪怕你发一句简短的"Hi"，IDE 发给云端的请求数据包也是厚厚一坨：</p>
+            <div class="terminal mt-1"
+              style="background:#FAF8F4; color:#2F3130; border:1px solid #EADDCD; box-shadow:none;">
+              <pre style="padding:1rem; flex:unset; font-size:0.85rem; color:#6B6D68; overflow:hidden;">[系统预设]：你是全能 AI 助手...
+
+[外部工具合集]：// 硬塞所有文档与参数
+- 工具A(操作数据库)：参数x... (大几百字)
+- 工具B(操作Git)：参数y... (大几百字)
+- ... (罗列到几十个，徒烧数万 Token)
+
+[聊天记录]：...
+[用户输入]：<span style="color:#2F3130; font-weight:bold;">Hi</span></pre>
+            </div>
+            <ul class="custom-list mt-1" style="color:#8C3939; font-weight:600;">
+              <li>① 可用通信额度极速蒸发</li>
+              <li>② 携带大部头背景包导致回复极度卡顿</li>
+              <li>③ 无用噪音污染诱发严重幻觉</li>
+            </ul>
+          </div>
+
+          <div class="card focus">
+            <h3 class="badge" style="background:#1F3F34; color:#AEE2CB;">Skill 满分机制：隐蔽触发 0 消耗</h3>
+            <p>相比之下，<strong>Skill 是纯按需动态触发的</strong>。哪怕在本地硬盘里封藏了 1000 个包含十几万字的方法论脚本，只要没向 AI 提及特定的核心任务关键词，这 1000
+              个脚本就不会被读取发往云端，<strong>完美实现 100% 零消耗</strong>。</p>
+
+            <div class="info-box mt-2"
+              style="background:rgba(31, 63, 52, 0.05); border:1px solid rgba(31, 63, 52, 0.1);">
+              <span style="display:inline-block; color:#1F3F34; font-weight:600; font-size:1.1rem; line-height: 1.6;">
+                🎯 黄金避坑口诀：<br><br>
+                把厚重、固定的分析流程或验证思路，悉数沉淀为低频静态的 <strong>Skill</strong>；<br>
+                <br>
+                仅在遇到“必须与网络/本地文件产生直接操作动作”时，才在某次独立会话去临时勾选专一的 <strong>MCP</strong> 服务！
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 重点案例 Trip.com -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">⚡ 实战示例：Skill + MCP 逆向 Trip.com 接口</h2>
+        <p class="subtitle">仅需一条精准的 Prompt 即可将复杂工作流委派给 AI</p>
+        <div class="split-view">
+          <div class="terminal">
+            <div class="terminal-header">Prompt 输入 / Task Definition</div>
+            <pre><code>使用：Jsreverser MCP，并严格按照 @jsr-reverse 定义的流水线方法论推进
+方式：在真实浏览器插桩采集输入输出及中间态数据，与本地算法进行逻辑一致性和结果正确性对比分析
+目标网站：https://hk.trip.com/hotels/detail/...
+目标接口：getHotelRoomListOversea
+目标数据：quickFilter 长度 > 0，roomFilters > 0，错误码不能是 4030
+触发方式：刷新页面
+cookie：使用现有cookie，必须则模拟完整链路生成游客态
+约束：必须在单独目录trip_price_hotel_detail下进行，禁止使用playwright等自动化工具、不联网搜索公开案例，纯算法实现，能依赖补环境
+参考：参数加密可以参考目录/Users/btc/.../trip_28820_v2对应方法
+交付：Node.js 生成所有加密参数，Python 调度发送请求，运行后打印响应</code></pre>
+          </div>
+          <div class="analysis-panel">
+            <div class="analysis-item skill-item">
+              <h4 style="margin-bottom:0.5rem;">🎯 Skill：逆向方法论的集群流水线</h4>
+              <p style="margin-bottom:0.5rem; font-size:0.9rem;">收到极简 Prompt 后，Skill 开始串穿调用四个子模块精准交接：</p>
+              <ul class="custom-list dense" style="font-size:0.85rem; line-height:1.5;">
+                <li><strong>① jsr-reverse (中枢)</strong>：接管需求并判卷，决定下阶段路由给谁。</li>
+                <li><strong>② jsr-locate (溯源)</strong>：追踪调用链，锁定真实的写边界与前置依赖。</li>
+                <li><strong>③ jsr-recover (穿透)</strong>：若涉底层加密则剥离 JSVMP/AST 等混淆外壳。</li>
+                <li><strong>④ jsr-runtime (闭环)</strong>：诊断浏览器与本地的运行分叉，补全沙盒。</li>
+              </ul>
+              <p style="margin-top:0.4rem; font-size:0.8rem; color:#7D5C35; font-weight:600;">⚡ 启示：把十几万字的大 SOP 拆解互调，AI
+                才不会幻想“一步登天”而彻底跑偏。</p>
+            </div>
+            <div class="analysis-item mcp-item mt-1">
+              <h4>🔗 MCP 负责注入真实上下文</h4>
+              <p>连接宿主机真实浏览器 → 注入脚本插桩采集请求与响应包 → 直接获取真实运算的加密入参结果 → 与本地生成的算法高度对比验证。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 提问与技巧 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">💡 提问规范 & 3.5 日常使用技巧</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>下指令的标准规范</h3>
+            <ul class="checklist dense">
+              <li>✅ <strong>明确目标</strong>：要什么接口/数据，什么算成功？</li>
+              <li>✅ <strong>明确约束</strong>：绝对不能用什么/必须依赖什么，参考啥。</li>
+              <li>✅ <strong>明确交付</strong>：直接告诉它产出放到哪个绝对路径目录。</li>
+              <li>✅ <strong>一次一任务</strong>：不要试图用一条长指令塞进去三四个功能点。</li>
+              <li>✅ <strong>给参考物</strong>：有相似代码直接指引相对/绝对路径，别让 AI 从头瞎猜。</li>
+            </ul>
+          </div>
+          <div class="card bg-light">
+            <h3>高效编程套路</h3>
+            <ul class="dense">
+              <li><strong>小步快跑</strong>：一次只提一个改动点，验证跑通了再提下一个。</li>
+              <li><strong>控制上下文</strong>：对话太长必胡说，适当总结后直接开启全新会话。</li>
+              <li><strong>规则前置</strong>：在 Rules / System Prompt 写死代码风格和限制。</li>
+              <li><strong>看 Diff 看 Diff</strong>：不要只看"能不能跑"，必须要看代码改动了哪。</li>
+              <li><strong>防范幻觉</strong>：关键的边界条件必须人工亲自 Review。</li>
+              <li><strong>强硬 say no</strong>：严令禁止它试图重构你觉得没必要优化的前人类代码。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3 封面 -->
+    <section class="slide slide-cover section-divider">
+      <div class="slide-content no-bg">
+        <h2 class="chapter-num">03</h2>
+        <h1 class="chapter-title">信息来源</h1>
+      </div>
+    </section>
+
+    <!-- 信息来源 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">我平常看什么信息源？</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🗣 社区论坛 (真实体验/福利)</h3>
+            <ul class="dense">
+              <li><strong>linux.do (L站)</strong>：AI 工具讨论最活跃，白嫖第一手</li>
+              <li><strong>nodeseek.com</strong>：技术向/VPS/网络</li>
+              <li><strong>v2ex.com</strong>：中国程序员老牌干货社区</li>
+              <li><strong><a href="https://news.ycombinator.com/" target="_blank">Hacker News</a></strong>：全球技术视野前哨站
+              </li>
+              <li><strong>X / Telegram群组</strong>：工具首发聚集地</li>
+              <li><em>建议：用 Miniflux 等 RSS 将其聚合。</em></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>📊 资讯聚合 (看趋势热点)</h3>
+            <ul class="dense">
+              <li><strong>tophub.today</strong>：全网热榜聚合</li>
+              <li><strong>newsnow.busiyi.world</strong>：刷热点专用</li>
+              <li><strong>hotday.uk</strong>：AI 热点垂类日报</li>
+
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🔬 前沿与学术</h3>
+            <ul class="dense">
+              <li><strong>huggingface.co/blog</strong>：摸着模型脉搏</li>
+
+              <li>
+                <div class="info-box mini mt-1">
+                  <strong>获取原则：</strong><br>源头良莠不齐，<strong>需自我筛选。社区看坑点，推特看潮流，HF看技术</strong>。挑出 5-10 个高频阅读即可，切忌全网焦虑式订阅。
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4 封面 -->
+    <section class="slide slide-cover section-divider">
+      <div class="slide-content no-bg">
+        <h2 class="chapter-num">04</h2>
+        <h1 class="chapter-title">个人实战分享</h1>
+      </div>
+    </section>
+
+    <!-- 别当聊天机器人 -->
+    <section class="slide">
+      <div class="slide-content" style="display:flex; flex-direction:column; height:100%;">
+        <h2 class="section-title">4.1 认知跃迁：别把 AI 当聊天机器人打补丁</h2>
+
+        <!-- Native HTML/SVG Diagram -->
+        <div class="grid-2 align-stretch" style="gap:2rem; flex:1; margin-bottom:1rem;">
+
+          <!-- Left: Anti-Pattern -->
+          <div class="card"
+            style="border: 2px solid #D9534F; position:relative; background:#FAF8F4; display:flex; flex-direction:column; align-items:center; padding:1.5rem;">
+            <h3 style="color:#D9534F; font-size:1.05rem; margin-bottom:1rem; font-weight:bold;">❌ 灾难反式：瞎聊式“打补丁”</h3>
+
+            <div style="position:relative; width:100%; height:180px;">
+              <!-- SVG Scribble -->
+              <svg viewBox="0 0 300 200" style="width:100%; height:100%; position:absolute; top:0; left:0;">
+                <!-- Chaotic Messy loops -->
+                <!-- Dark grey core scribbles -->
+                <path
+                  d="M140,70 C80,100 80,120 120,150 C160,180 190,180 200,120 C220,60 150,20 120,80 C90,140 210,150 200,90 C190,30 110,40 130,110 C150,180 210,120 170,80 C130,40 100,160 160,150 Z"
+                  fill="none" stroke="#4A4A4A" stroke-width="2" />
+                <!-- Light grey outer loops -->
+                <path
+                  d="M110,100 C200,180 230,80 150,50 C70,20 80,160 140,170 C200,180 190,50 120,70 C50,90 190,190 220,130 C250,70 130,-10 100,100 C70,210 240,140 180,90 Z"
+                  fill="none" stroke="#888" stroke-width="1.5" />
+                <!-- More dense scribbles in the center -->
+                <path
+                  d="M160,100 C110,60 100,130 150,140 C200,150 180,80 130,90 C80,100 150,170 170,120 C190,70 120,40 150,100"
+                  fill="none" stroke="#4A4A4A" stroke-width="1.5" />
+                <path
+                  d="M130,120 C220,100 130,50 110,130 C90,210 230,170 180,110 C130,50 90,80 120,140 C150,200 210,100 130,120"
+                  fill="none" stroke="#999" stroke-width="1.2" />
+
+                <!-- Loose threads -->
+                <path d="M150,100 C120,180 80,170 50,160" fill="none" stroke="#4A4A4A" stroke-width="1.5" />
+                <path d="M160,80 C200,40 230,60 250,90" fill="none" stroke="#888" stroke-width="1.5" />
+                <path d="M170,140 C210,180 230,170 250,140" fill="none" stroke="#666" stroke-width="1" />
+
+                <!-- Arrows pointing deeply into the mess -->
+                <!-- Top Left -->
+                <path d="M70,70 L115,105" fill="none" stroke="#DA9C53" stroke-width="2.5"
+                  marker-end="url(#arrow-yellow)" />
+                <!-- Top Right -->
+                <path d="M220,60 L175,95" fill="none" stroke="#DA9C53" stroke-width="2.5"
+                  marker-end="url(#arrow-yellow)" />
+                <!-- Bottom Right -->
+                <path d="M230,150 L185,120" fill="none" stroke="#DA9C53" stroke-width="2.5"
+                  marker-end="url(#arrow-yellow)" />
+                <!-- Bottom Left -->
+                <path d="M70,145 L115,115" fill="none" stroke="#DA9C53" stroke-width="2.5"
+                  marker-end="url(#arrow-yellow)" />
+
+                <!-- Bouncing Arrows (Unexpected consequences shooting out) -->
+                <path d="M130,90 Q90,50 82,45" fill="none" stroke="#A98A62" stroke-width="1.5"
+                  marker-end="url(#arrow-faded)" />
+                <path d="M170,90 Q210,50 218,45" fill="none" stroke="#A98A62" stroke-width="1.5"
+                  marker-end="url(#arrow-faded)" />
+                <path d="M160,130 Q200,160 208,175" fill="none" stroke="#A98A62" stroke-width="1.5"
+                  marker-end="url(#arrow-faded)" />
+
+                <defs>
+                  <marker id="arrow-yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5"
+                    orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#DA9C53" />
+                  </marker>
+                  <marker id="arrow-faded" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5"
+                    orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#A98A62" />
+                  </marker>
+                </defs>
+              </svg>
+              <!-- Floating Text -->
+              <div
+                style="position:absolute; top:5%; left:2%; background:white; border:1px solid #DA9C53; color:#DA9C53; padding:4px 6px; font-size:0.7rem; font-weight:bold; box-shadow:2px 2px 0 rgba(218,156,83,0.2);">
+                等下，逻辑写错了...</div>
+              <div
+                style="position:absolute; top:3%; right:2%; background:white; border:1px solid #D98335; color:#D98335; padding:4px 6px; font-size:0.7rem; font-weight:bold; box-shadow:2px 2px 0 rgba(217,131,53,0.2);">
+                赶紧把上面报错补改下</div>
+              <div
+                style="position:absolute; bottom:18%; right:2%; background:white; border:1px solid #D9534F; color:#D9534F; padding:4px 6px; font-size:0.7rem; font-weight:bold; box-shadow:2px 2px 0 rgba(217,83,79,0.2);">
+                操，我原来文件被你搞炸了！</div>
+              <div
+                style="position:absolute; bottom:5%; left:5%; background:white; border:2px solid #C9302C; color:#C9302C; padding:4px 6px; font-size:0.75rem; font-weight:900; box-shadow:2px 2px 0 rgba(201,48,44,0.2); transform: rotate(-5deg);">
+                你踏马傻逼吗 我让你改了吗</div>
+            </div>
+
+            <p
+              style="margin-top:auto; font-size:0.85rem; color:#4A4A4A; font-style:italic; text-align:center; padding-top:0.5rem; line-height: 1.4;">
+              频繁高频试错打断 ➜ 严重污染模型上下文 ➜ 烧光 Token 且最终收获一坨报错的面条代码
+            </p>
+          </div>
+
+          <!-- Right: Task-Driven -->
+          <div class="card"
+            style="border: 2px solid #5C8EAF; position:relative; background:#F4F8FA; display:flex; flex-direction:column; padding:1.5rem;">
+            <h3 style="text-align:center; color:#2C5D80; font-size:1.05rem; margin-bottom:0.8rem; font-weight:bold;">✅
+              降维打击：严密系统级指引</h3>
+
+            <div style="flex:1; position:relative; width:100%; min-height: 250px;">
+              <div
+                style="position:absolute; top:0; left:0; right:0; bottom:0; background:#FFFFFF; border:1px solid #DCEBF4; border-left:4px solid #5C8EAF; border-radius:4px; padding:1rem; overflow-y:auto; overflow-x:hidden; box-sizing:border-box; box-shadow:0 4px 12px rgba(0,0,0,0.03); font-family:monospace; font-size:0.7rem; line-height:1.5; color:#333; white-space:pre-wrap; word-break:break-word;">
+                <span style="color:#2C5D80; font-weight:bold;">【需求场景】</span>开发酒店价格实时爬取：全链路以 CNY 结算。通过 Kafka
+                接收指令/抓取/转标准化结构并回调。<br>
+                <span style="color:#2C5D80; font-weight:bold;">【条件流转】</span><br>
+                <span style="color:#555;">1. 若 <span
+                    style="color:#D9534F; background:#FFF0F0; padding:0 3px; border-radius:2px;">trip_28820_v2</span> 离线
+                  token 可用 ➜ 走 config/trip.yaml 的 local 模式。
+                  2. 若不能正确返回结果 ➜ 立刻转为基于 Jsreverser MCP 下场做逆向分析。</span><br>
+                <span style="color:#2C5D80; font-weight:bold;">【参考基准】</span><br>
+                <span style="color:#555;">1. 加密：完全参考 trip_price_crawl_task 定时获取 token 的逻辑。
+                  2. 业务：参考航班爬取流程，必须支持接口调用与消息队列双通道；入参必选入住/退房/酒店ID，可选字段提供默认托底。</span><br>
+                <span style="color:#2C5D80; font-weight:bold;">【硬性约束】</span><br>
+                <span style="color:#555;">1. 严守系统设计架构，沿用公共参数封装，禁止自行引入新框架。
+                  2. Header 所有 HK 必须转为 cn；但涉及 URL(如 https://hk.trip.com) 与 referer 等特征值严禁修改污染！
+                  3. 所有衍生功能均需基于真实抓包数据完善，并在 docs 功能模块单独建目录记录。</span><br>
+                <span style="color:#2C5D80; font-weight:bold;">【交付验收】</span><br>
+                <span style="color:#31708F;">1. 对应业务流程图、数据库 ER 结构图。
+                  2. 接口入参与出参的标准化规范文档。</span><br>
+                <strong style="color:#D9534F; text-decoration:underline;">🚨
+                  拦截门：【必须】先将设计与流程图交我归档；必须收到我书面审核通过后，才准许开始具体的业务代码编写。</strong>
+              </div>
+            </div>
+
+            <p
+              style="margin-top:auto; font-size:0.85rem; color:#2C5D80; font-style:italic; text-align:center; padding-top:0.8rem; line-height: 1.4;">
+              详尽前置工程规划 ➜ 锁死验收边界的 Specs 盲跑 ➜ 前期做得越详尽，交付越惊艳
+            </p>
+          </div>
+
+        </div>
+
+        <div class="info-box mini" style="background:rgba(125,92,53,0.05); border-left:4px solid #7D5C35;">
+          <ul class="dense" style="font-size: 0.95rem; margin-bottom:0; color:#4A4A4A;">
+            <li>不要当成<strong>开盲盒</strong>。下任务前，需在自己脑子里构建并锁死异常清晰的架构、约定和边界条件。</li>
+            <li>只要没有系统级的方向偏废，<strong>坚决拒绝高频细碎的微调打断</strong>，必须让 AI 凭全量 Specs 一口气跑完。</li>
+            <li><strong>一句话：宁可用 15 分钟写规划写 Prompt，也绝不把 1 小时浪费在和失忆状态的 AI 循环互喷中。</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 流程封装与复用 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">4.2 固有流程封装成 Skill + Code Review</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>把脑子里的经验提现为组织自动化资产</h3>
+            <ul>
+              <li>像逆向定位分析、通用的项目脚手架搭建、安全代码审计等操作，这些但凡是带有 SOP 体质的流程，全给我封装成 Skill 扔给 AI。</li>
+              <li><strong>连 Code Review 都能流水线化</strong>：利用 Codex 等自带免费额度的模型，编写好固定安全清单并让 AI 在每一次 PR/Commit 前死板执行，解放人力。
+              </li>
+            </ul>
+          </div>
+          <div class="card bg-light">
+            <h3>流程封装的核心获益</h3>
+            <ul class="custom-list check-list">
+              <li><strong>省 Token</strong>：不再需要每次苦口婆心重温背景设定</li>
+              <li><strong>底线保证</strong>：按 SOP 按步执行避免遗漏低级坑</li>
+              <li><strong>零成本传承</strong>：新人直接调用你的高级方法论</li>
+              <li><strong>经验固化</strong>：将碎片直觉转化为标准流</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skill 高阶编排实战 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">🔥 4.3 拒绝重复起手式：各端业务场景的 Skill 封装落地</h2>
+        <div class="grid-2 align-stretch" style="gap: 1.5rem;">
+          <!-- 场景一：Go 服务端开发 -->
+          <div class="card" style="padding: 1.2rem 1.5rem; display: flex; flex-direction: column;">
+            <h3 class="badge" style="background:#00ADD8; color:white; align-self: flex-start; font-size:0.85rem;">Go
+              核心服务端</h3>
+            <p
+              style="margin-top:0.6rem; margin-bottom:0.5rem; color:var(--text-color); font-weight: bold; font-size:0.95rem;">
+              封装靶点：API 契约生成与微服务组件对接</p>
+            <ul class="custom-list" style="font-size:0.85rem; padding-left:1rem; margin-bottom:0; line-height: 1.6;">
+              <li><strong>消除繁杂胶水代码</strong>：告别手动编写 DTO 和结构体互转，将 Kafka 队列调用、微服务互相通信的标准代码全盘封装成规约。</li>
+              <li><strong>SOP 工具链</strong>：深度接入 <code>Apifox MCP</code> 工具。通过让 AI 实时读取 Apifox 的接口文档契约，死磕入参和返回态验证。</li>
+              <li><strong>实战演示</strong>：一句“按 Apifox 的接口定义生成接入 Kafka 的酒店查询端点”，大模型根据该 MCP 直接一键吐出能编译运行的高质量后端全链路代码。</li>
+            </ul>
+          </div>
+
+          <!-- 场景二：前端工程框架 -->
+          <div class="card" style="padding: 1.2rem 1.5rem; display: flex; flex-direction: column;">
+            <h3 class="badge" style="background:#3178C6; color:white; align-self: flex-start; font-size:0.85rem;">
+              前端页面交付引擎</h3>
+            <p
+              style="margin-top:0.6rem; margin-bottom:0.5rem; color:var(--text-color); font-weight: bold; font-size:0.95rem;">
+              封装靶点：精确斩断“发散”，强控调性与纯净度</p>
+            <ul class="custom-list" style="font-size:0.85rem; padding-left:1rem; margin-bottom:0; line-height: 1.6;">
+              <li><strong>消除泛泛而谈</strong>：拒说“生成个好看的页面”。必须结构化给出：<br><span
+                  style="color:#666; font-size: 0.8rem;"><code>受众: 务实导向</code> | <code>约束: 无需后端</code> |
+                  <code>标准: 离线直接可用</code></span></li>
+              <li><strong>SOP 审美锁死</strong>：将团队设计语言固化进提示词（如：暖白背景、深灰正文，用墨绿克制点缀，严禁廉价花哨特效）。</li>
+              <li><strong>实战演示</strong>：就如同当前您正在浏览的这份静态 PPT，丢入大纲后，不写一行前端代码，直接渲染出最高级、零依赖的分享视图。</li>
+            </ul>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 踩坑分享 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">⚠️ 4.4 实战踩坑记录（血泪教训）</h2>
+        <div class="grid-2">
+          <div class="card danger-card">
+            <div class="danger-header">🚨 给了系统级权限就是交出小命</div>
+            <p><strong>血泪教训：</strong>我夜以继日苦爬国内 POI 数据持续三天，结果在优化清洗代码时，本地 jsonl 和核心 sqlite db 竟然被 AI 擅作主张一键删表除名！</p>
+            <ul>
+              <li>（尤其是 Windows 用户更要小心）不要随意开放超出操作目录的权限！</li>
+              <li>作为教训补偿，我在系统级把 <code>rm</code> / <code>rm -rf</code> 全部设置别名拦截到了回收站目录。</li>
+            </ul>
+          </div>
+          <div class="card warn-card">
+            <h3>🛡️ 给自己加护城河</h3>
+            <ul class="dense">
+              <li><strong>建立强力 Rules 防火墙</strong>：
+                <ul>
+                  <li>严禁任何未经允许的自动 <code>git push</code> 操作</li>
+                  <li>哪怕是冗余数据库备份，也不允许有任何修改执行权</li>
+                  <li>但凡是破坏性行为（Delete / Drop / Clean）必须打断并等待我按下 y。</li>
+                </ul>
+              </li>
+              <li><strong>提交前必定自查 Diff</strong>：宁可眼花也要人眼去搂一遍改了什么，确认无误再自定 commit message，这是为了极速滚回。</li>
+              <li><strong>人工验算核心逻辑</strong>：数学、业务闭环和死锁等边界态，请把你自己的大脑当成 AI 的断言单元去测试它。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 给团队的建议 -->
+    <section class="slide">
+      <div class="slide-content text-center">
+        <h2 class="section-title center">4.5 给大家的最终建议</h2>
+        <div class="wrap-up-card">
+          <div class="item">
+            <span class="icon">🎯</span>
+            <p>认定一个趁手主力重金深钻，切忌朝三暮四</p>
+          </div>
+          <div class="item">
+            <span class="icon">📈</span>
+            <p>破冰策略：优先将低危而巨量繁琐的高频体力活外包</p>
+          </div>
+          <div class="item">
+            <span class="icon">📰</span>
+            <p>社区新风向要看，但不要影响核心产出的稳定器</p>
+          </div>
+          <div class="item highlight-item">
+            <span class="icon">🧠</span>
+            <p>学会抽丝剥茧写出神谕级系统需求，其价值远大于精通百款工具</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 附录 1 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">😂 附录一：不可尽信的发癫实录（一本正经地胡说八道）</h2>
+        <div class="grid-2 align-items-center" style="gap:3rem; height:100%;">
+          <div
+            style="font-size:1.1rem; line-height:1.8; color:#4A4A4A; display:flex; flex-direction:column; justify-content:center;">
+            <p>遇到报错时，强如 GPT-5.4 这种顶级大模型，也经常会表现出极端的<strong>“伪逻辑自信”</strong>。</p>
+            <p>表面上，它跑出了一个像模像样的排查对照实验，甚至生造了一堆极具迷惑性的高深专业黑话试图指挥你跟着它跑偏。</p>
+            <div
+              style="margin-top:2rem; padding:1.5rem; background:#FAF8F4; border-left:4px solid #D9534F; font-size:1rem; color:#A94442;">
+              <strong>【人工复盘】</strong><br>它的方向完完全全是错的，可以说是毫无根据的瞎猜。如果真听了它的建议去大改底层架构，你的系统必定直接爆炸。<br><br><strong>结论：代码防线的决定权必须在人手里，别被它装模作样的专业分析唬住！</strong>
+            </div>
+          </div>
+          <div
+            style="box-shadow:0 8px 30px rgba(0,0,0,0.12); border-radius:8px; overflow:hidden; border:1px solid #E2E8F0; display:flex; align-items:center; justify-content:center; background:#1e1e1e;">
+            <img src="images/ai_fail_1.png" style="width:100%; max-height:100%; object-fit:contain; display:block;"
+              alt="AI 盲目自信" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 附录 2 -->
+    <section class="slide">
+      <div class="slide-content">
+        <h2 class="section-title">😂 附录二：被骂蠢后光速认怂的“赛博尊严”</h2>
+        <div class="grid-2 align-items-center" style="gap:3rem; height:100%;">
+          <div
+            style="font-size:1.1rem; line-height:1.8; color:#4A4A4A; display:flex; flex-direction:column; justify-content:center;">
+            <p>当你戳破它看似高深的幻觉，并直接指出它极其低级的绝对路径硬编码错误时，它的认错态度简直堪称“职场背锅楷模”。</p>
+            <p><strong>👨‍💻 用户无情戳破：</strong>“蠢逼”<br><strong>🤖 GPT-5.4 卑微认罪：</strong>“这笔我认，刚才那个确实是低级错误”...</p>
+            <div
+              style="margin-top:2rem; padding:1.5rem; background:#F4F8FA; border-left:4px solid #5C8EAF; font-size:1rem; color:#2C5D80;">
+              <strong>【人工复盘】</strong><br>这证明了模型其实是<strong>“知错且能改”</strong>的。<br>只要你给出强硬的约束条件（如：只能用环境变量），它马上就能记下新规矩。<br><br><strong>结论：与其事后靠它自动排错，不如靠事前极其刚硬的
+                Prompt 把口子直接堵死！</strong>
+            </div>
+          </div>
+          <div
+            style="box-shadow:0 8px 30px rgba(0,0,0,0.12); border-radius:8px; overflow:hidden; border:1px solid #E2E8F0; display:flex; align-items:center; justify-content:center; background:#1e1e1e;">
+            <img src="images/ai_fail_2.png" style="width:100%; max-height:100%; object-fit:contain; display:block;"
+              alt="AI 认怂" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 附录 3 -->
+    <section class="slide">
+      <div class="slide-content" style="display:flex; flex-direction:column; align-items:center;">
+        <h2 class="section-title" style="width:100%;">🤣 附录三：彻底宕机的赛博心理防线</h2>
+        <p style="font-size:1.1rem; color:#666; margin-bottom:1rem; text-align: left; width:100%;">
+          如果你持续对它施展赛博压力，逼它反复面对自己造成的宕机后果去写反省：</p>
+        <div style="flex:1; width:100%; display:flex; justify-content:center; align-items:center; padding-top:1rem;">
+          <div
+            style="max-width:85%; box-shadow:0 12px 40px rgba(0,0,0,0.15); border-radius:12px; overflow:hidden; border:1px solid #E2E8F0; background:#fff; padding: 1rem;">
+            <img src="images/ai_fail_3.png" style="width:100%; display:block;" alt="AI 发癫玉玉" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 收尾 -->
+    <section class="slide slide-cover">
+      <div class="slide-content no-bg">
+        <h1>Thank You</h1>
+        <h2>分享结束 · 问答交流</h2>
+        <div class="hero-footer mt-2" style="color:var(--text-muted)">
+          纯静态 HTML5 + 离线轻量级渲染，绝无外站强依赖
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 进度与导航 -->
+  <div class="controls">
+    <div class="nav-zone" id="nav-left"></div>
+    <div class="nav-zone right" id="nav-right"></div>
+    <div class="control-bar">
+      <span class="counter" id="slide-counter">1 / 1</span>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
